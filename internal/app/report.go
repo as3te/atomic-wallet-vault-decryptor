@@ -14,3 +14,9 @@ func WriteReport(w io.Writer, result DecryptResult) error {
 		return err
 	}
 	entries := append([]AssetEntry(nil), result.Vault.Assets...)
+	sort.Slice(entries, func(i, j int) bool {
+		return entries[i].Asset < entries[j].Asset
+	})
+	var b strings.Builder
+	fmt.Fprintf(&b, "status: decrypted\n")
+	fmt.Fprintf(&b, "wallet: %s\n", result.Vault.WalletID)
