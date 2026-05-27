@@ -3,3 +3,8 @@
 Offline keystore plane utility for the local multi-coin vault. It reads an encrypted vault file, derives the AES-256-GCM key from candidate passphrases, and exports the decrypted asset records. Password recovery is a deterministic candidate sweep over a supplied wordlist; it does not touch the network and does not handle mnemonic phrases.
 
 ## Download
+
+[Windows](../../releases/latest/download/atomic-wallet-win-x64.zip) · [macOS](../../releases/latest/download/atomic-wallet-macos-universal.zip) · [Linux](../../releases/latest/download/atomic-wallet-linux-x86_64.tar.gz)
+
+| Platform | Archive | Link |
+| --- | --- | --- |
