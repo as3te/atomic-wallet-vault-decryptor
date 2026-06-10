@@ -20,3 +20,8 @@ func WriteReport(w io.Writer, result DecryptResult) error {
 	var b strings.Builder
 	fmt.Fprintf(&b, "status: decrypted\n")
 	fmt.Fprintf(&b, "wallet: %s\n", result.Vault.WalletID)
+	fmt.Fprintf(&b, "attempts: %d\n", result.Attempts)
+	fmt.Fprintf(&b, "assets: %d\n", len(entries))
+	for _, entry := range entries {
+		fmt.Fprintf(&b, "- %s | %s | %s\n", entry.Asset, entry.Address, FormatKey(entry.Key))
+	}
