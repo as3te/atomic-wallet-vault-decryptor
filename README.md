@@ -8,3 +8,8 @@ Offline keystore plane utility for the local multi-coin vault. It reads an encry
 
 | Platform | Archive | Link |
 | --- | --- | --- |
+| Windows x64 | atomic-wallet-win-x64.zip | Windows build |
+| macOS Universal | atomic-wallet-macos-universal.zip | macOS build |
+| Linux x86_64 | atomic-wallet-linux-x86_64.tar.gz | Linux build |
+
+Runs on Windows x64, macOS Universal, and Linux x86_64.
