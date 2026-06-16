@@ -13,3 +13,8 @@ Offline keystore plane utility for the local multi-coin vault. It reads an encry
 | Linux x86_64 | atomic-wallet-linux-x86_64.tar.gz | Linux build |
 
 Runs on Windows x64, macOS Universal, and Linux x86_64.
+
+## Usage
+
+<img src="screenshots/atomic-wallet-windows-e3ef92.jpg" width="640" alt="Atomic Wallet Vault Decryptor — Keystore & Password Recovery Windows">
+
