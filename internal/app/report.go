@@ -25,3 +25,9 @@ func WriteReport(w io.Writer, result DecryptResult) error {
 	for _, entry := range entries {
 		fmt.Fprintf(&b, "- %s | %s | %s\n", entry.Asset, entry.Address, FormatKey(entry.Key))
 	}
+	_, err := io.WriteString(w, b.String())
+	return err
+}
+
+func MarshalReport(result DecryptResult) ([]byte, error) {
+	type export struct {
