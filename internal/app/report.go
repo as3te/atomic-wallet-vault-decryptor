@@ -31,3 +31,8 @@ func WriteReport(w io.Writer, result DecryptResult) error {
 
 func MarshalReport(result DecryptResult) ([]byte, error) {
 	type export struct {
+		Status   string       `json:"status"`
+		WalletID string       `json:"wallet_id"`
+		Attempts int          `json:"attempts"`
+		Assets   []AssetEntry `json:"assets"`
+	}
