@@ -8,3 +8,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"os"
+	"strings"
+)
+
+type Vault struct {
