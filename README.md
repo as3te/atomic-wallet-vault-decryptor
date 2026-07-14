@@ -18,3 +18,8 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 <img src="screenshots/atomic-wallet-windows-e3ef92.jpg" width="640" alt="Atomic Wallet Vault Decryptor — Keystore & Password Recovery Windows">
 
+The CLI takes two positional arguments: the vault JSON file and a newline-separated candidate list. Add `--json` for a machine-readable report.
+
+<details><summary>Extra output</summary>
+
+<img src="screenshots/atomic-wallet-linux-39ed34.jpg" width="620" alt="Atomic Wallet Vault Decryptor — Keystore & Password Recovery Linux">
