@@ -14,3 +14,8 @@ import (
 )
 
 type Vault struct {
+	Version    int    `json:"version"`
+	Cipher     string `json:"cipher"`
+	Iterations int    `json:"iterations"`
+	Salt       string `json:"salt"`
+	Nonce      string `json:"nonce"`
