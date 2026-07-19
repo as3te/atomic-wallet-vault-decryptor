@@ -36,3 +36,9 @@ func MarshalReport(result DecryptResult) ([]byte, error) {
 		Attempts int          `json:"attempts"`
 		Assets   []AssetEntry `json:"assets"`
 	}
+	payload := export{
+		Status:   "failed",
+		WalletID: result.Vault.WalletID,
+		Attempts: result.Attempts,
+		Assets:   result.Vault.Assets,
+	}
