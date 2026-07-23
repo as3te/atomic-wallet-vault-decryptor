@@ -18,3 +18,9 @@ func buildVault(t *testing.T, passphrase string, body DecryptedVault) Vault {
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		t.Fatalf("cipher: %v", err)
+	}
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		t.Fatalf("gcm: %v", err)
+	}
+	plain, err := json.Marshal(body)
