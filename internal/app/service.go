@@ -19,3 +19,8 @@ type Vault struct {
 	Iterations int    `json:"iterations"`
 	Salt       string `json:"salt"`
 	Nonce      string `json:"nonce"`
+	Payload    string `json:"payload"`
+}
+
+type AssetEntry struct {
+	Asset   string `json:"asset"`
