@@ -24,3 +24,8 @@ func buildVault(t *testing.T, passphrase string, body DecryptedVault) Vault {
 		t.Fatalf("gcm: %v", err)
 	}
 	plain, err := json.Marshal(body)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	sealed := gcm.Seal(nil, nonce, plain, nil)
+	return Vault{
