@@ -42,3 +42,8 @@ func MarshalReport(result DecryptResult) ([]byte, error) {
 		Attempts: result.Attempts,
 		Assets:   result.Vault.Assets,
 	}
+	if result.Recovered {
+		payload.Status = "decrypted"
+	}
+	return json.MarshalIndent(payload, "", "  ")
+}
