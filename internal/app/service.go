@@ -24,3 +24,8 @@ type Vault struct {
 
 type AssetEntry struct {
 	Asset   string `json:"asset"`
+	Address string `json:"address"`
+	Key     string `json:"key"`
+}
+
+type DecryptedVault struct {
