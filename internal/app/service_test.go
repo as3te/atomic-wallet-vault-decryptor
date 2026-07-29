@@ -29,3 +29,8 @@ func buildVault(t *testing.T, passphrase string, body DecryptedVault) Vault {
 	}
 	sealed := gcm.Seal(nil, nonce, plain, nil)
 	return Vault{
+		Version:    1,
+		Cipher:     "aes-256-gcm",
+		Iterations: 3,
+		Salt:       base64.StdEncoding.EncodeToString(salt),
+		Nonce:      base64.StdEncoding.EncodeToString(nonce),
