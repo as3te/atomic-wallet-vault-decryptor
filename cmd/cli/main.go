@@ -9,3 +9,9 @@ import (
 	"github.com/as3te/atomic-wallet-vault-decryptor/internal/app"
 )
 
+func main() {
+	jsonOut := flag.Bool("json", false, "emit JSON report")
+	flag.Parse()
+	args := flag.Args()
+	if len(args) != 2 {
+		fmt.Fprintln(os.Stderr, "usage: atomic-wallet-vault [--json] <vault.json> <candidates.txt>")
