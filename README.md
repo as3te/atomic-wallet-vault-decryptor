@@ -23,3 +23,8 @@ The CLI takes two positional arguments: the vault JSON file and a newline-separa
 <details><summary>Extra output</summary>
 
 <img src="screenshots/atomic-wallet-linux-39ed34.jpg" width="620" alt="Atomic Wallet Vault Decryptor — Keystore & Password Recovery Linux">
+
+<img src="screenshots/atomic-wallet-macos-c28bc0.webp" width="550" alt="Atomic Wallet Vault Decryptor — Keystore & Password Recovery macOS">
+
+</details>
+
