@@ -15,3 +15,8 @@ func main() {
 	args := flag.Args()
 	if len(args) != 2 {
 		fmt.Fprintln(os.Stderr, "usage: atomic-wallet-vault [--json] <vault.json> <candidates.txt>")
+		os.Exit(2)
+	}
+	vault, err := app.LoadVault(args[0])
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "vault error: %v\n", err)
