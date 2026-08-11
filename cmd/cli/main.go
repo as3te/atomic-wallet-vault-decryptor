@@ -20,3 +20,9 @@ func main() {
 	vault, err := app.LoadVault(args[0])
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "vault error: %v\n", err)
+		os.Exit(1)
+	}
+	candidates, err := app.LoadCandidates(args[1])
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "candidate error: %v\n", err)
+		os.Exit(1)
