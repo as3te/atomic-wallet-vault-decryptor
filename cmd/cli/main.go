@@ -26,3 +26,8 @@ func main() {
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "candidate error: %v\n", err)
 		os.Exit(1)
+	}
+	result, err := app.RecoverPassword(vault, candidates)
+	if err != nil && !errors.Is(err, app.ErrNoPassword) {
+		fmt.Fprintf(os.Stderr, "recovery error: %v\n", err)
+		os.Exit(1)
