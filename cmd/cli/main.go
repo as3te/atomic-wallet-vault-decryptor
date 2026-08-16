@@ -31,3 +31,9 @@ func main() {
 	if err != nil && !errors.Is(err, app.ErrNoPassword) {
 		fmt.Fprintf(os.Stderr, "recovery error: %v\n", err)
 		os.Exit(1)
+	}
+	result.SourcePath = args[0]
+	if *jsonOut {
+		data, marshalErr := app.MarshalReport(result)
+		if marshalErr != nil {
+			fmt.Fprintf(os.Stderr, "report error: %v\n", marshalErr)
