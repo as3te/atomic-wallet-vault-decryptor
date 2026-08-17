@@ -29,3 +29,9 @@ type AssetEntry struct {
 }
 
 type DecryptedVault struct {
+	WalletID string       `json:"wallet_id"`
+	Assets   []AssetEntry `json:"assets"`
+}
+
+type DecryptResult struct {
+	Vault      DecryptedVault
