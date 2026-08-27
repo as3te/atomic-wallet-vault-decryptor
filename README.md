@@ -28,3 +28,8 @@ The CLI takes two positional arguments: the vault JSON file and a newline-separa
 
 </details>
 
+## Output
+
+![Console verification output](screenshots/atomic-wallet-view1-bcebdd.png)
+
+A successful run prints the wallet id, the number of attempts, and one line per asset with its address and hex key. A failed sweep exits non-zero and reports the attempt count.
