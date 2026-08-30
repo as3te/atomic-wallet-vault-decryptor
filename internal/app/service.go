@@ -35,3 +35,8 @@ type DecryptedVault struct {
 
 type DecryptResult struct {
 	Vault      DecryptedVault
+	Password   string
+	Attempts   int
+	Recovered  bool
+	SourcePath string
+}
