@@ -40,3 +40,8 @@ type DecryptResult struct {
 	Recovered  bool
 	SourcePath string
 }
+
+var ErrNoPassword = errors.New("no candidate password matched the vault")
+
+func LoadVault(path string) (Vault, error) {
+	data, err := os.ReadFile(path)
