@@ -45,3 +45,8 @@ var ErrNoPassword = errors.New("no candidate password matched the vault")
 
 func LoadVault(path string) (Vault, error) {
 	data, err := os.ReadFile(path)
+	if err != nil {
+		return Vault{}, err
+	}
+	return ParseVault(data)
+}
