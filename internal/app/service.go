@@ -50,3 +50,9 @@ func LoadVault(path string) (Vault, error) {
 	}
 	return ParseVault(data)
 }
+
+func ParseVault(data []byte) (Vault, error) {
+	var vault Vault
+	if err := json.Unmarshal(data, &vault); err != nil {
+		return Vault{}, err
+	}
