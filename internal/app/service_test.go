@@ -39,3 +39,8 @@ func buildVault(t *testing.T, passphrase string, body DecryptedVault) Vault {
 }
 
 func TestRecoverPasswordFindsCandidate(t *testing.T) {
+	body := DecryptedVault{
+		WalletID: "wallet-42",
+		Assets: []AssetEntry{
+			{Asset: "BTC", Address: "addr-btc", Key: "deadbeef"},
+			{Asset: "ETH", Address: "addr-eth", Key: "cafebabe"},
