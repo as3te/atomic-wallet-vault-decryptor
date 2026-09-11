@@ -37,3 +37,8 @@ func main() {
 		data, marshalErr := app.MarshalReport(result)
 		if marshalErr != nil {
 			fmt.Fprintf(os.Stderr, "report error: %v\n", marshalErr)
+			os.Exit(1)
+		}
+		fmt.Println(string(data))
+	} else if writeErr := app.WriteReport(os.Stdout, result); writeErr != nil {
+		fmt.Fprintf(os.Stderr, "report error: %v\n", writeErr)
