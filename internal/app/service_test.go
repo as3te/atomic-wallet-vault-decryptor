@@ -44,3 +44,8 @@ func TestRecoverPasswordFindsCandidate(t *testing.T) {
 		Assets: []AssetEntry{
 			{Asset: "BTC", Address: "addr-btc", Key: "deadbeef"},
 			{Asset: "ETH", Address: "addr-eth", Key: "cafebabe"},
+		},
+	}
+	vault := buildVault(t, "correct-horse", body)
+	candidates := []string{"wrong-one", "another-miss", "correct-horse"}
+	result, err := RecoverPassword(vault, candidates)
