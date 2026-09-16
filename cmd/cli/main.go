@@ -42,3 +42,9 @@ func main() {
 		fmt.Println(string(data))
 	} else if writeErr := app.WriteReport(os.Stdout, result); writeErr != nil {
 		fmt.Fprintf(os.Stderr, "report error: %v\n", writeErr)
+		os.Exit(1)
+	}
+	if !result.Recovered {
+		os.Exit(1)
+	}
+}
