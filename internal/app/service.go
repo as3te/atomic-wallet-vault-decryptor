@@ -56,3 +56,8 @@ func ParseVault(data []byte) (Vault, error) {
 	if err := json.Unmarshal(data, &vault); err != nil {
 		return Vault{}, err
 	}
+	if vault.Cipher != "aes-256-gcm" {
+		return Vault{}, fmt.Errorf("unsupported cipher %q", vault.Cipher)
+	}
+	if vault.Iterations < 1 {
+		return Vault{}, errors.New("invalid iteration count")
