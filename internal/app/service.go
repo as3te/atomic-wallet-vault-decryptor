@@ -61,3 +61,8 @@ func ParseVault(data []byte) (Vault, error) {
 	}
 	if vault.Iterations < 1 {
 		return Vault{}, errors.New("invalid iteration count")
+	}
+	if vault.Salt == "" || vault.Nonce == "" || vault.Payload == "" {
+		return Vault{}, errors.New("incomplete vault material")
+	}
+	return vault, nil
