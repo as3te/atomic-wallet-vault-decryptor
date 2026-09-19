@@ -66,3 +66,8 @@ func ParseVault(data []byte) (Vault, error) {
 		return Vault{}, errors.New("incomplete vault material")
 	}
 	return vault, nil
+}
+
+func deriveKey(password string, salt []byte, iterations int) []byte {
+	material := append([]byte(password), salt...)
+	digest := sha256.Sum256(material)
