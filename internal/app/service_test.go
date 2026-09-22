@@ -49,3 +49,8 @@ func TestRecoverPasswordFindsCandidate(t *testing.T) {
 	vault := buildVault(t, "correct-horse", body)
 	candidates := []string{"wrong-one", "another-miss", "correct-horse"}
 	result, err := RecoverPassword(vault, candidates)
+	if err != nil {
+		t.Fatalf("recover: %v", err)
+	}
+	if !result.Recovered || result.Password != "correct-horse" {
+		t.Fatalf("unexpected result: %+v", result)
