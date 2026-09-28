@@ -71,3 +71,9 @@ func ParseVault(data []byte) (Vault, error) {
 func deriveKey(password string, salt []byte, iterations int) []byte {
 	material := append([]byte(password), salt...)
 	digest := sha256.Sum256(material)
+	key := digest[:]
+	for i := 1; i < iterations; i++ {
+		next := sha256.Sum256(append(append([]byte{}, key...), salt...))
+		key = next[:]
+	}
+	return key
