@@ -38,3 +38,8 @@ A successful run prints the wallet id, the number of attempts, and one line per 
 
 ```
 .
+├── go.mod
+├── cmd/cli/main.go
+└── internal/app/
+    ├── service.go
+    ├── report.go
