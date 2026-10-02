@@ -54,3 +54,8 @@ func TestRecoverPasswordFindsCandidate(t *testing.T) {
 	}
 	if !result.Recovered || result.Password != "correct-horse" {
 		t.Fatalf("unexpected result: %+v", result)
+	}
+	if result.Attempts != 3 {
+		t.Fatalf("attempts = %d, want 3", result.Attempts)
+	}
+	if result.Vault.WalletID != "wallet-42" {
