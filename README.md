@@ -43,3 +43,8 @@ A successful run prints the wallet id, the number of attempts, and one line per 
 └── internal/app/
     ├── service.go
     ├── report.go
+    └── service_test.go
+```
+
+```
+go test ./...
