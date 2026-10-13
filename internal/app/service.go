@@ -82,3 +82,8 @@ func deriveKey(password string, salt []byte, iterations int) []byte {
 func DecryptVault(vault Vault, password string) (DecryptedVault, error) {
 	salt, err := base64.StdEncoding.DecodeString(vault.Salt)
 	if err != nil {
+		return DecryptedVault{}, fmt.Errorf("decode salt: %w", err)
+	}
+	nonce, err := base64.StdEncoding.DecodeString(vault.Nonce)
+	if err != nil {
+		return DecryptedVault{}, fmt.Errorf("decode nonce: %w", err)
