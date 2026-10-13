@@ -48,3 +48,8 @@ A successful run prints the wallet id, the number of attempts, and one line per 
 
 ```
 go test ./...
+go build ./...
+```
+
+The module uses the Go standard library only, so no dependency step is required before testing or building.
+
