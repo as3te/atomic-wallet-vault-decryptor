@@ -87,3 +87,8 @@ func DecryptVault(vault Vault, password string) (DecryptedVault, error) {
 	nonce, err := base64.StdEncoding.DecodeString(vault.Nonce)
 	if err != nil {
 		return DecryptedVault{}, fmt.Errorf("decode nonce: %w", err)
+	}
+	payload, err := base64.StdEncoding.DecodeString(vault.Payload)
+	if err != nil {
+		return DecryptedVault{}, fmt.Errorf("decode payload: %w", err)
+	}
