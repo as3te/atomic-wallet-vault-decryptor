@@ -53,3 +53,8 @@ go build ./...
 
 The module uses the Go standard library only, so no dependency step is required before testing or building.
 
+## Limitations
+
+- Recovery is a bounded candidate sweep; it cannot invent passphrases outside the supplied list.
+- Only the `aes-256-gcm` vault format with the documented JSON fields is accepted.
+- The tool is a keystore plane utility and is separate from mnemonic recovery.
