@@ -59,3 +59,8 @@ func TestRecoverPasswordFindsCandidate(t *testing.T) {
 		t.Fatalf("attempts = %d, want 3", result.Attempts)
 	}
 	if result.Vault.WalletID != "wallet-42" {
+		t.Fatalf("wallet id = %q", result.Vault.WalletID)
+	}
+}
+
+func TestWriteReportListsAssetsSorted(t *testing.T) {
