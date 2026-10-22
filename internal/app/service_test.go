@@ -64,3 +64,9 @@ func TestRecoverPasswordFindsCandidate(t *testing.T) {
 }
 
 func TestWriteReportListsAssetsSorted(t *testing.T) {
+	body := DecryptedVault{
+		WalletID: "wallet-7",
+		Assets: []AssetEntry{
+			{Asset: "ZEC", Address: "addr-z", Key: "abcd"},
+			{Asset: "ADA", Address: "addr-a", Key: "ef01"},
+		},
