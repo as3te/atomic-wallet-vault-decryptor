@@ -70,3 +70,8 @@ func TestWriteReportListsAssetsSorted(t *testing.T) {
 			{Asset: "ZEC", Address: "addr-z", Key: "abcd"},
 			{Asset: "ADA", Address: "addr-a", Key: "ef01"},
 		},
+	}
+	vault := buildVault(t, "open-sesame", body)
+	result, err := RecoverPassword(vault, []string{"open-sesame"})
+	if err != nil {
+		t.Fatalf("recover: %v", err)
