@@ -75,3 +75,8 @@ func TestWriteReportListsAssetsSorted(t *testing.T) {
 	result, err := RecoverPassword(vault, []string{"open-sesame"})
 	if err != nil {
 		t.Fatalf("recover: %v", err)
+	}
+	var buf bytes.Buffer
+	if err := WriteReport(&buf, result); err != nil {
+		t.Fatalf("write report: %v", err)
+	}
