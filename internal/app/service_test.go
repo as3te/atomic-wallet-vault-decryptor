@@ -80,3 +80,8 @@ func TestWriteReportListsAssetsSorted(t *testing.T) {
 	if err := WriteReport(&buf, result); err != nil {
 		t.Fatalf("write report: %v", err)
 	}
+	out := buf.String()
+	if !strings.Contains(out, "status: decrypted") {
+		t.Fatalf("missing status line: %s", out)
+	}
+	adaIdx := strings.Index(out, "- ADA |")
