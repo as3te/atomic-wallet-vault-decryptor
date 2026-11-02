@@ -92,3 +92,9 @@ func DecryptVault(vault Vault, password string) (DecryptedVault, error) {
 	if err != nil {
 		return DecryptedVault{}, fmt.Errorf("decode payload: %w", err)
 	}
+	key := deriveKey(password, salt, vault.Iterations)
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return DecryptedVault{}, err
+	}
+	gcm, err := cipher.NewGCM(block)
