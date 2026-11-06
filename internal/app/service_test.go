@@ -85,3 +85,8 @@ func TestWriteReportListsAssetsSorted(t *testing.T) {
 		t.Fatalf("missing status line: %s", out)
 	}
 	adaIdx := strings.Index(out, "- ADA |")
+	zecIdx := strings.Index(out, "- ZEC |")
+	if adaIdx < 0 || zecIdx < 0 || adaIdx > zecIdx {
+		t.Fatalf("assets not sorted: %s", out)
+	}
+}
