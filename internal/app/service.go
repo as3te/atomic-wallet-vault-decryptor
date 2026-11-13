@@ -98,3 +98,8 @@ func DecryptVault(vault Vault, password string) (DecryptedVault, error) {
 		return DecryptedVault{}, err
 	}
 	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return DecryptedVault{}, err
+	}
+	plain, err := gcm.Open(nil, nonce, payload, nil)
+	if err != nil {
