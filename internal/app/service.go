@@ -103,3 +103,8 @@ func DecryptVault(vault Vault, password string) (DecryptedVault, error) {
 	}
 	plain, err := gcm.Open(nil, nonce, payload, nil)
 	if err != nil {
+		return DecryptedVault{}, errors.New("vault authentication failed")
+	}
+	var out DecryptedVault
+	if err := json.Unmarshal(plain, &out); err != nil {
+		return DecryptedVault{}, fmt.Errorf("decode vault body: %w", err)
