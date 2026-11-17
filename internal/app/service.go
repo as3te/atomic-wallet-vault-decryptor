@@ -108,3 +108,8 @@ func DecryptVault(vault Vault, password string) (DecryptedVault, error) {
 	var out DecryptedVault
 	if err := json.Unmarshal(plain, &out); err != nil {
 		return DecryptedVault{}, fmt.Errorf("decode vault body: %w", err)
+	}
+	return out, nil
+}
+
+func RecoverPassword(vault Vault, candidates []string) (DecryptResult, error) {
