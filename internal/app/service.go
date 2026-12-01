@@ -113,3 +113,9 @@ func DecryptVault(vault Vault, password string) (DecryptedVault, error) {
 }
 
 func RecoverPassword(vault Vault, candidates []string) (DecryptResult, error) {
+	for idx, candidate := range candidates {
+		body, err := DecryptVault(vault, candidate)
+		if err == nil {
+			return DecryptResult{
+				Vault:     body,
+				Password:  candidate,
