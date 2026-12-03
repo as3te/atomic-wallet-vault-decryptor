@@ -119,3 +119,8 @@ func RecoverPassword(vault Vault, candidates []string) (DecryptResult, error) {
 			return DecryptResult{
 				Vault:     body,
 				Password:  candidate,
+				Attempts:  idx + 1,
+				Recovered: true,
+			}, nil
+		}
+	}
