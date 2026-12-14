@@ -129,3 +129,8 @@ func RecoverPassword(vault Vault, candidates []string) (DecryptResult, error) {
 
 func LoadCandidates(path string) ([]string, error) {
 	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	lines := strings.Split(string(data), "\n")
+	out := make([]string, 0, len(lines))
