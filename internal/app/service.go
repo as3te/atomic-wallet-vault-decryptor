@@ -124,3 +124,8 @@ func RecoverPassword(vault Vault, candidates []string) (DecryptResult, error) {
 			}, nil
 		}
 	}
+	return DecryptResult{Attempts: len(candidates)}, ErrNoPassword
+}
+
+func LoadCandidates(path string) ([]string, error) {
+	data, err := os.ReadFile(path)
