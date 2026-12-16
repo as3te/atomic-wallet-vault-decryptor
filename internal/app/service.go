@@ -134,3 +134,9 @@ func LoadCandidates(path string) ([]string, error) {
 	}
 	lines := strings.Split(string(data), "\n")
 	out := make([]string, 0, len(lines))
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if trimmed != "" {
+			out = append(out, trimmed)
+		}
+	}
