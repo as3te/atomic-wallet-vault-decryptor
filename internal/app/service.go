@@ -140,3 +140,8 @@ func LoadCandidates(path string) ([]string, error) {
 			out = append(out, trimmed)
 		}
 	}
+	return out, nil
+}
+
+func FormatKey(raw string) string {
+	decoded, err := hex.DecodeString(raw)
