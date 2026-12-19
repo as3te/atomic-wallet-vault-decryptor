@@ -145,3 +145,8 @@ func LoadCandidates(path string) ([]string, error) {
 
 func FormatKey(raw string) string {
 	decoded, err := hex.DecodeString(raw)
+	if err != nil {
+		return raw
+	}
+	return hex.EncodeToString(decoded)
+}
